@@ -1,7 +1,7 @@
 name: Build APK
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 jobs:
   build:
@@ -44,4 +44,3 @@ jobs:
         with:
           name: seerah-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-          
