@@ -10,6 +10,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract ZIP archive
+        run: |
+          if [ -f "project.zip" ]; then
+            unzip -q project.zip -d extracted_project
+            if [ -d "extracted_project/Seerah_Encyclopedia_Android_Project" ]; then
+              cp -rn extracted_project/Seerah_Encyclopedia_Android_Project/* .
+            else
+              cp -rn extracted_project/* .
+            fi
+          fi
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -33,4 +44,4 @@ jobs:
         with:
           name: seerah-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-
+          
